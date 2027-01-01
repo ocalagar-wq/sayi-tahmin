@@ -9,7 +9,7 @@
   <style>
     body {
       background: #1f3a5f;
-      color: green;
+      color: lightgreen;
       font-family: sans-serif;
       text-align: center;
       padding: 40px 20px;
@@ -42,7 +42,6 @@
       text-align: center;
     }
   </style>
-</head>
 </head>
 <body>
 
@@ -81,6 +80,7 @@ document.getElementById("kalanYazi").textContent = "Kalan hakkın: " + kalan;
     // 2) Doğru mu, küçük mü, büyük mü?
     if (tahmin === gizliSayi) {
       mesaj.textContent = "Bildin! Deneme sayısı: " + deneme;
+      document.querySelector("button").disabled = true;
       if (rekor === 0 || deneme < rekor) {
   rekor = deneme;
         localStorage.setItem("rekor", rekor);
@@ -109,16 +109,4 @@ function yenidenOyna() {
   </script>
 
 </body>
-</html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="./style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pen</title>
-  </head>
-  <body>
-
-    <script src="./script.js"></script>
-  </body>
 </html>

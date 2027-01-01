@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sayı Tahmin Oyunu</title>
+
+    <!-- 1) CSS: sayfanın GÖRÜNÜŞÜ -->
+  <style>
+    body {
+      background: #1f3a5f;
+      color: green;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    input, button {
+      font-size: 20px;
+      padding: 10px;
+      margin: 5px;
+    }
+
+    #mesaj {
+      font-size: 24px;
+    }
+
+    button {
+      background: white;
+      color: black;
+      border: black;
+      border-radius: 12px;
+    }
+
+    button:disabled {
+      background: gray;
+    }
+
+    input {
+      border: none;
+      border-radius: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+</head>
+<body>
+
+  <!-- 2) HTML: sayfada NELER VAR -->
+  <h1>Sayı Tahmin Oyunu</h1>
+  <p>1 ile 100 arasında bir sayı tuttum. Bul bakalım!</p>
+  <input id="kutu" type="number" aria-label="Tahminin">
+  <button onclick="tahminEt()">Tahmin Et</button>
+  <button onclick="yenidenOyna()">Yeniden Oyna</button>
+  <p id="mesaj"></p>
+<p id="kalanYazi">Kalan hakkın: 10</p>
+  <p id="rekorYazi">Rekor: henüz yok</p>
+  <!-- 3) JavaScript: sayfa NE YAPAR -->
+  <script>
+  let gizliSayi = Math.floor(Math.random() * 100) + 1;
+  let deneme = 0;
+const toplamHak = 10;
+    let rekor = Number(localStorage.getItem("rekor"));
+
+if (rekor > 0) {
+  document.getElementById("rekorYazi").textContent = "Rekor: " + rekor + " deneme";
+}
+  function tahminEt() {
+    let tahmin = Number(document.getElementById("kutu").value);
+    let mesaj = document.getElementById("mesaj");
+
+    // 1) Geçersiz sayı mı?
+    if (tahmin < 1 || tahmin > 100) {
+      mesaj.textContent = "Lütfen 1 ile 100 arasında bir sayı yaz";
+      return;
+    }
+
+    deneme = deneme + 1;
+let kalan = toplamHak - deneme;
+document.getElementById("kalanYazi").textContent = "Kalan hakkın: " + kalan;
+    // 2) Doğru mu, küçük mü, büyük mü?
+    if (tahmin === gizliSayi) {
+      mesaj.textContent = "Bildin! Deneme sayısı: " + deneme;
+      if (rekor === 0 || deneme < rekor) {
+  rekor = deneme;
+        localStorage.setItem("rekor", rekor);
+  document.getElementById("rekorYazi").textContent = "Rekor: " + rekor + " deneme";
+}
+    } else if (tahmin < gizliSayi) {
+      mesaj.textContent = "Daha BÜYÜK bir sayı söyle";
+    } else {
+      mesaj.textContent = "Daha KÜÇÜK bir sayı söyle";
+    }
+
+    // 3) Hak bitti mi?
+    if (deneme >= toplamHak && tahmin !== gizliSayi) {
+      mesaj.textContent = "Hakkın bitti! Sayı: " + gizliSayi;
+      document.querySelector("button").disabled = true;
+    }
+  }
+function yenidenOyna() {
+  gizliSayi = Math.floor(Math.random() * 100) + 1;
+  deneme = 0;
+  document.getElementById("kalanYazi").textContent = "Kalan hakkın: " + toplamHak;
+  document.getElementById("mesaj").textContent = "Yeni sayı tuttum!";
+  document.getElementById("kutu").value = "";
+  document.querySelector("button").disabled = false;
+}
+  </script>
+
+</body>
+</html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
